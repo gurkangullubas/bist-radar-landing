@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Yapay zekâ, KAP'taki yüzlerce bildirimi senin yerine eler; önemliyi özetler ve geçmiş etki istatistiğiyle Telegram'ına iletir. Kamuya açık veri özetidir; yatırım tavsiyesi değildir.">
+<meta property="og:title" content="BİST Radar Premium — KAP'ı senin yerine biz izleyelim">
+<meta property="og:description" content="Yapay zekâ önemsiz bildirimleri eler, önemliyi özetler, geçmişte benzer haberlerde hissenin ne yaptığını da yanına koyar. Hepsi Telegram'ında.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+</head>
+<body>
+<title>BİST Radar Premium — KAP'ı senin yerine biz izleyelim</title>
+<style>
+  :root {
+    --ink: #0a1020;
+    --surface: #101a30;
+    --chat: #0d1526;
+    --bubble: #16233d;
+    --line: #1e2a44;
+    --text: #e8ecf4;
+    --muted: #94a1b8;
+    --accent: #f0b429;
+    --up: #4ade80;
+    --down: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 660px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    margin: 0 0 16px;
+    line-height: 1.25;
+  }
+  h1 { font-size: clamp(1.9rem, 5.5vw, 2.8rem); }
+  h2 { font-size: 1.45rem; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .eyebrow {
+    font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 12px; font-weight: 600;
+  }
+  .small { font-size: .82rem; }
+
+  /* Hero */
+  .hero { position: relative; padding: 84px 0 60px; overflow: hidden; }
+  .ping {
+    position: absolute; top: -140px; right: -140px; width: 380px; height: 380px;
+    border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(240,180,41,.14) 0%, rgba(240,180,41,0) 62%);
+  }
+  .ping::after {
+    content: ""; position: absolute; inset: 90px; border-radius: 50%;
+    border: 1px solid rgba(240,180,41,.25);
+    animation: ping 3.4s ease-out infinite;
+  }
+  @keyframes ping { 0% { transform: scale(.55); opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .ping::after { animation: none; } }
+
+  .btn {
+    display: inline-block; background: var(--accent); color: #221a04;
+    font-weight: 700; text-decoration: none; padding: 14px 26px;
+    border-radius: 6px; margin: 10px 0 8px;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+
+  .cols { display: grid; gap: 22px; margin-top: 8px; }
+  .item h3 { margin: 0 0 4px; font-size: 1.02rem; }
+  .item p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .step-no {
+    font-family: Consolas, monospace; color: var(--accent);
+    font-size: .85rem; letter-spacing: .08em;
+  }
+  .quote {
+    border-left: 3px solid var(--line); padding: 4px 0 4px 16px;
+    color: var(--muted); font-style: italic; margin: 0 0 14px;
+  }
+
+  /* Telegram sohbet mock'u */
+  .chat {
+    background: var(--chat); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; margin: 18px 0 10px;
+    display: flex; flex-direction: column; gap: 14px;
+    box-shadow: 0 18px 40px -24px rgba(0,0,0,.8);
+  }
+  .chat-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 2px 6px 12px; border-bottom: 1px solid var(--line);
+  }
+  .chat-avatar {
+    width: 34px; height: 34px; border-radius: 50%; flex: none;
+    background: var(--accent); color: #221a04; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; font-size: .8rem;
+  }
+  .chat-header .name { font-weight: 700; font-size: .92rem; line-height: 1.3; }
+  .chat-header .sub { color: var(--muted); font-size: .74rem; }
+  .bubble {
+    background: var(--bubble); border-radius: 4px 14px 14px 14px;
+    padding: 12px 14px; font-size: .87rem; line-height: 1.65;
+  }
+  .bubble .b-label {
+    color: var(--accent); font-weight: 700; font-size: .74rem;
+    letter-spacing: .06em; text-transform: uppercase; display: block; margin-bottom: 6px;
+  }
+  .bubble .data {
+    font-family: Consolas, "Cascadia Mono", Menlo, monospace;
+    font-size: .82rem; display: block; overflow-x: auto; white-space: pre;
+  }
+  .bubble .time { display: block; text-align: right; color: var(--muted); font-size: .68rem; margin-top: 6px; }
+  .bubble .up { color: var(--up); }
+  .bubble .down { color: var(--down); }
+  .bubble .impact {
+    display: block; background: rgba(240,180,41,.08);
+    border-left: 3px solid var(--accent); padding: 6px 10px; margin: 8px 0;
+    font-size: .84rem;
+  }
+  .bubble strong { color: var(--text); }
+  .bubble .dim { color: var(--muted); }
+
+  /* Fiyat kartları */
+  .plans { display: grid; gap: 16px; margin-top: 10px; }
+  @media (min-width: 620px) { .plans { grid-template-columns: 1fr 1fr 1fr; } }
+  .plan {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 22px 20px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .plan.star { border-color: var(--accent); position: relative; }
+  .badge {
+    position: absolute; top: -11px; left: 18px; background: var(--accent);
+    color: #221a04; font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 99px;
+  }
+  .plan .price-line {
+    font-family: Georgia, serif; font-size: 1.7rem; font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .plan .per { font-size: .85rem; color: var(--muted); }
+  .plan ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .88rem; }
+  .plan .btn { text-align: center; margin-top: auto; padding: 11px 0; font-size: .92rem; }
+
+  details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  details summary { cursor: pointer; font-weight: 600; list-style: none; }
+  details summary::before { content: "+ "; color: var(--accent); font-family: Consolas, monospace; }
+  details[open] summary::before { content: "– "; }
+  details p { color: var(--muted); font-size: .93rem; margin: 10px 0 4px; }
+
+  footer { padding: 36px 0 56px; }
+  footer p { font-size: .8rem; color: var(--muted); }
+  footer a { color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+
+<div class="wrap">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="ping" aria-hidden="true"></div>
+    <p class="eyebrow">BİST Radar Premium</p>
+    <h1>KAP'ı senin yerine biz izleyelim.</h1>
+    <p class="muted">Borsayla ilgilenen herkes bilir: KAP'ta her gün yüzlerce bildirim
+    yayınlanır ve asıl önemli haber, evrak yığınının arasında kaybolup gider.
+    BİST Radar bu yığını senin yerine tarar — önemsizi eler, önemliyi iki cümlede
+    özetler ve geçmişte benzer haberlerde hissenin ne yaptığını da yanına koyar.
+    Hepsi Telegram'ında, dakikalar içinde.</p>
+    <a class="btn" href="#fiyat">İlk 50 kişiye ömür boyu ₺49 →</a>
+    <p class="small muted">Kamuya açık veri özetidir; yatırım tavsiyesi değildir.</p>
+  </section>
+
+  <!-- Tanıdık geldi mi -->
+  <section>
+    <h2>Tanıdık geldi mi?</h2>
+    <p class="quote">"Haberi akşam gördüm ama iş işten geçmişti, fiyat çoktan gitmişti."</p>
+    <p class="quote">"Bildirimi açtım, karşımda iki sayfa hukuki metin. Ne dediğini anlamak on dakikamı aldı."</p>
+    <p class="quote">"Tamam, haber geldi de… bu haber bu hisse için iyi mi kötü mü? Onu kimse söylemiyor."</p>
+    <p>Biz de aynı dertlerden geçtik. BİST Radar'ı tam olarak bu üç sorunu çözmek
+    için kurduk: <strong>zamanında haber, anlaşılır özet, tarihsel bağlam.</strong></p>
+  </section>
+
+  <!-- Nasıl çalışır -->
+  <section>
+    <p class="eyebrow">Nasıl çalışır</p>
+    <h2>Perde arkası üç adım</h2>
+    <div class="cols">
+      <div class="item">
+        <span class="step-no">01 / İZLER</span>
+        <p>Sistemimiz piyasa saatleri boyunca KAP'ı sürekli tarar. Sen işindeyken,
+        yoldayken, uyurken — radar hep açık.</p>
+      </div>
+      <div class="item">
+        <span class="step-no">02 / ELER VE ÖZETLER</span>
+        <p>Yapay zekâ, rutin evrak bildirimlerini çöpe atar. Önemli bulduklarını
+        iki-üç cümlede Türkçe özetler ve 10 üzerinden bir önem skoru verir.
+        Yüzlerce bildirimden sana günde yalnızca bir avuç alert düşer.</p>
+      </div>
+      <div class="item">
+        <span class="step-no">03 / BAĞLAMLA İLETİR</span>
+        <p>Alert cebine düşerken yanında iki şey daha gelir: hissenin o anki fiyat
+        durumu ve geçmişte benzer bildirimlerden sonra hisselerin ortalama ne
+        yaptığını gösteren istatistik. Yani sadece "ne oldu" değil,
+        "geçmişte ne olmuştu" da elinde.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium'dan kareler -->
+  <section>
+    <p class="eyebrow">İçeriden kareler</p>
+    <h2>Premium kanalda seni ne bekliyor?</h2>
+    <p class="muted">Sözle anlatmak yerine gösterelim. İşte kanalın bir günü:</p>
+
+    <div class="chat">
+      <div class="chat-header">
+        <div class="chat-avatar">BR</div>
+        <div>
+          <div class="name">BİST Radar Premium</div>
+          <div class="sub">özel kanal · sessize alsan da kaçırmazsın</div>
+        </div>
+      </div>
+
+      <div class="bubble">
+        <span class="b-label">Her sabah 08:30 — Güne hazırlık bülteni</span>
+        <span class="data">🌅 GÜNAYDIN | 3 Temmuz Cuma
+XU100: 11.248 <span class="up">(+0,82%)</span>
+
+📈 Dün öne çıkanlar:
+   THYAO <span class="up">+2,1%</span> · ASELS <span class="up">+1,8%</span> · EREGL <span class="down">-1,2%</span>
+
+🎯 Sektör radarı: Bankacılık endeksi %1,9
+   yükselirken 2 hisse belirgin geride kaldı
+
+💱 USD 41,20 ₺ · Gram altın 3.485 ₺</span>
+        <span class="time">08:30</span>
+      </div>
+
+      <div class="bubble">
+        <span class="b-label">Gün içi — Anlık KAP alerti</span>
+        ⚡ <strong>#THYAO</strong> | Sözleşme | Önem 8/10<br>
+        <strong>Yeni uçak alımı için anlaşma imzalandı</strong><br>
+        <span class="dim">Şirket, filo genişletme kapsamında 45 adet yeni nesil
+        uçak alımı için üretici ile anlaşma imzaladığını duyurdu. Teslimatlar
+        2028'de başlayacak.</span><br>
+        <span class="up">💹 342,50 ₺ (+1,84% bugün) | Hacim: 10g ort. 2,3x</span>
+        <span class="impact">📊 Son 4 ayda benzer olaylar: Ort. 3 günlük hareket +1,2% (37 örnek)</span>
+        <span class="dim small">⚠️ Kamuya açık veri özeti. Yatırım tavsiyesi değildir.</span>
+        <span class="time">14:32</span>
+      </div>
+
+      <div class="bubble">
+        <span class="b-label">Her pazartesi — Haftalık radar raporu</span>
+        <span class="data">📊 HAFTALIK RADAR RAPORU
+Geçen hafta 12 alert gönderdik.
+Alert gününden cuma kapanışına:
+
+#TUPRS  <span class="up">+4,2%</span>   #ASELS  <span class="up">+2,9%</span>
+#FROTO  <span class="up">+1,1%</span>   #EREGL  <span class="down">-0,8%</span>
+
+İyisiyle kötüsüyle, her hafta burada.
+Saklamıyoruz, yayınlıyoruz.</span>
+        <span class="time">Pzt 08:35</span>
+      </div>
+    </div>
+    <p class="small muted">Görseller temsili örnektir; format birebir, veriler örnek amaçlıdır.
+    Halka arz duyuruları ve talep toplama takvimleri de cabası.</p>
+  </section>
+
+  <!-- Neden farklı -->
+  <section>
+    <p class="eyebrow">Neden farklı</p>
+    <h2>Haber kanalı çok. Veri filtresi tek.</h2>
+    <div class="cols">
+      <div class="item">
+        <h3>Hafızası var</h3>
+        <p>Alt yapımızda ~7.700 geçmiş KAP duyurusu ve ~1.000 olay analizi var.
+        Yeni bir haber geldiğinde "bu tip haberlerde geçmişte ne olmuş?" sorusunun
+        cevabı saniyeler içinde yanında geliyor. Bunu Türkiye'de yapan başka
+        bir kanal bilmiyoruz.</p>
+      </div>
+      <div class="item">
+        <h3>Karnesini saklamıyor</h3>
+        <p>Her pazartesi, geçen hafta gönderdiğimiz alertlerin ardından fiyatların
+        ne yaptığını olduğu gibi yayınlıyoruz. Artısıyla eksisiyle. Hangi kanal
+        bunu yapıyor, bir bak istersen.</p>
+      </div>
+      <div class="item">
+        <h3>Sana akıl vermiyor</h3>
+        <p>"Al", "sat", "kaçırma" gibi laflar bizde yok. Biz veriyi filtreleyip
+        önüne koyarız; kararı veren her zaman sensin. Zaten öyle olmalı.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fiyat -->
+  <section id="fiyat">
+    <p class="eyebrow">Fiyatlandırma</p>
+    <h2>Erken gelen kazanır</h2>
+    <p class="muted">Açılışa özel: ilk 50 kişi tek seferlik ₺49 ödüyor ve ömür boyu
+    içeride kalıyor. Sonrası standart tarife.</p>
+    <div class="plans">
+      <div class="plan star">
+        <span class="badge">İlk 50 kişi</span>
+        <span class="price-line">₺49</span>
+        <span class="per">tek seferlik · ömür boyu</span>
+        <ul>
+          <li>Tüm premium içerik, süresiz</li>
+          <li>Fiyat bir daha asla artmaz</li>
+        </ul>
+        <a class="btn" href="#">Ömür boyu al →</a>
+      </div>
+      <div class="plan">
+        <span class="price-line">₺99</span>
+        <span class="per">/ ay</span>
+        <ul>
+          <li>Anlık KAP alertleri + etki istatistikleri</li>
+          <li>Bülten, halka arz, haftalık rapor</li>
+        </ul>
+        <a class="btn ghost" href="#">Aylık başla →</a>
+      </div>
+      <div class="plan">
+        <span class="price-line">₺990</span>
+        <span class="per">/ yıl · 2 ay bedava</span>
+        <ul>
+          <li>Aylık planla aynı içerik</li>
+        </ul>
+        <a class="btn ghost" href="#">Yıllık al →</a>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:14px">Kıyas için: tek bir haberi
+    zamanında görmenin sana kazandıracağı netliği düşün. Gerisi matematik.</p>
+  </section>
+
+  <!-- Katılım -->
+  <section>
+    <p class="eyebrow">Katılım</p>
+    <h2>İki dakikada içeridesin</h2>
+    <div class="cols">
+      <div class="item"><span class="step-no">01</span><p>Shopier üzerinden güvenli ödemeni yap (kredi/banka kartı geçerli).</p></div>
+      <div class="item"><span class="step-no">02</span><p>Telegram kullanıcı adını (@kullanici) bize yaz.</p></div>
+      <div class="item"><span class="step-no">03</span><p>Sana özel, tek kullanımlık davet linkin aynı gün elinde.</p></div>
+      <div class="item"><span class="step-no">04</span><p>Linke tıkla — hoş geldin, alertler akmaya başladı bile.</p></div>
+    </div>
+  </section>
+
+  <!-- SSS -->
+  <section>
+    <p class="eyebrow">SSS</p>
+    <h2>Aklına takılanlar</h2>
+    <details>
+      <summary>Bu bir yatırım tavsiyesi mi?</summary>
+      <p>Hayır, kesinlikle değil. Hiçbir hisse için al/sat önerisi vermeyiz, hedef
+      fiyat paylaşmayız. Yaptığımız şey kamuya açık KAP verisini filtrelemek,
+      özetlemek ve geçmiş verilerle bağlam sunmak. Yatırım kararların tamamen
+      sana ait; ihtiyaç duyarsan lisanslı bir yatırım danışmanına başvur.</p>
+    </details>
+    <details>
+      <summary>Veriler nereden geliyor?</summary>
+      <p>KAP (Kamuyu Aydınlatma Platformu) bildirimleri, Borsa İstanbul fiyat ve
+      hacim verileri, TCMB makro verileri. Hepsi kamuya açık kaynaklar — biz
+      gizli bilgi satmıyoruz, dağınık bilgiyi işleyip vaktinde önüne koyuyoruz.</p>
+    </details>
+    <details>
+      <summary>Alertler hangi saatlerde gelir?</summary>
+      <p>Borsa işlem günlerinde 09:00-19:00 arasında. Sabah bülteni her işlem günü
+      08:30'da düşer. Tatilde borsa da biz de dinleniriz.</p>
+    </details>
+    <details>
+      <summary>"Geçmiş etki istatistiği" tam olarak ne?</summary>
+      <p>Diyelim bir şirket pay geri alımı duyurdu. Biz sana aynı tip duyuruların
+      ardından hisselerin geçmişte ortalama ne yaptığını gösteririz — mesela
+      "3 günde ortalama +1,2%, 37 örnek" gibi. Bu bir tahmin değil, geçmişe
+      dönük bir gözlem; gelecekte aynısı olacağının garantisi yok. Ama bağlamsız
+      habere göre çok daha fazlası.</p>
+    </details>
+    <details>
+      <summary>Vazgeçersem?</summary>
+      <p>Aylık planı istediğin an durdurursun, yeni ay ücretlendirilmez. Ömür boyu
+      ve yıllık planlar tek seferlik ödemedir. Soru işaretin varsa önce ücretsiz
+      kanalı takip et, bize karar vermeden önce bak.</p>
+    </details>
+    <details>
+      <summary>Ücretsiz kanaldan farkı ne?</summary>
+      <p>Ücretsiz kanalda sabah bülteni ve gün sonunda kısa bir özet listesi
+      paylaşıyoruz. Anlık bildirimler, yapay zekâ özetleri ve etki istatistikleri
+      yalnızca Premium'da. Yani ücretsizde "bugün neler olmuş"u öğrenirsin,
+      Premium'da olurken haberin olur.</p>
+    </details>
+    <details>
+      <summary>Sorum var, kime yazayım?</summary>
+      <p>[ILETISIM-EMAIL] adresine yaz, ya da ücretsiz kanaldaki sabit mesajdan ulaş.
+      Robot değiliz, cevap veren gerçekten biziz.</p>
+    </details>
+  </section>
+
+  <!-- Kapanış -->
+  <section style="text-align:center; border-bottom:none;">
+    <h2>Yarın sabah 08:30'da ilk bülten cebinde olsun.</h2>
+    <a class="btn" href="#fiyat">İlk 50 kişiye ömür boyu ₺49 →</a>
+  </section>
+
+  <footer>
+    <p>BİST Radar © 2026 — Kamuya açık veri özetidir; <strong>yatırım tavsiyesi
+    değildir.</strong> İçerik hiçbir menkul kıymetin alım/satımına yönelik öneri
+    niteliği taşımaz.<br>
+    <a href="#">KVKK Aydınlatma Metni</a> · İletişim: [ILETISIM-EMAIL] · <a href="#">Ücretsiz kanal</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
